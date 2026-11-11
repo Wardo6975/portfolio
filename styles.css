@@ -1,0 +1,40 @@
+/* Reset some default styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #333;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+  }
+  
+  nav {
+    background-color: #200dcca9; /* Background color of navbar */
+  }
+  
+  nav ul {
+    list-style-type: none; /* Remove bullet points */
+    padding: 10px;
+    display: flex; /* Display items horizontally */
+    justify-content: center; /* Center items */
+  }
+  
+  nav ul li {
+    margin: 0 15px; /* Space between items */
+  }
+  
+  nav ul li a {
+    color: white; /* Text color */
+    text-decoration: none; /* Remove underline */
+    padding: 10px 20px;
+    display: block;
+    font-weight: bold;
+  }
+  
+  nav ul li a:hover {
+    background-color: #166579a8; /* Change background on hover */
+    border-radius: 4px; /* Rounded edges on hover */
+  }
+ 
