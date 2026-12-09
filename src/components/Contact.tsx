@@ -1,17 +1,44 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 
+// Get a free access key at https://web3forms.com (enter the email you want messages sent to).
+// This key is meant to be public, so it's fine to keep it in the code.
+const WEB3FORMS_ACCESS_KEY = '7ee658b2-12a8-4037-9ef7-76f3a287db9d';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: '',
   });
+  const [status, setStatus] = useState<Status>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert('Thanks for reaching out! This is a demo form.');
-    setFormData({ name: '', email: '', message: '' });
+    const botcheck = (e.currentTarget.elements.namedItem('botcheck') as HTMLInputElement).checked;
+    if (botcheck) return;
+
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New portfolio message from ${formData.name}`,
+          from_name: 'Portfolio Contact Form',
+          ...formData,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      setStatus('sent');
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -43,7 +70,7 @@ export default function Contact() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Email</h4>
                   <a
-                    href="mailto:contact@example.com"
+                    href="mailto:eduardoibarra6975@gmail.com"
                     className="text-gray-600 hover:text-blue-600 transition-colors"
                   >
                     eduardoibarra6975@gmail.com
@@ -58,7 +85,7 @@ export default function Contact() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-1">Phone</h4>
                   <a
-                    href="tel:+1234567890"
+                    href="tel:+18153336975"
                     className="text-gray-600 hover:text-blue-600 transition-colors"
                   >
                     +1 (815) 333-6975
@@ -128,12 +155,24 @@ export default function Contact() {
                 />
               </div>
 
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
+                disabled={status === 'sending'}
+                className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Message
+                {status === 'sending' ? 'Sending...' : 'Send Message'}
               </button>
+
+              {status === 'sent' && (
+                <p className="mt-4 text-green-600 text-center">Thanks! Your message was sent.</p>
+              )}
+              {status === 'error' && (
+                <p className="mt-4 text-red-600 text-center">
+                  Something went wrong. Please try again or email me directly.
+                </p>
+              )}
             </form>
           </div>
         </div>

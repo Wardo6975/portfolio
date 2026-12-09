@@ -1,4 +1,4 @@
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+﻿import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 
 export default function Hero() {
   const scrollToSection = (sectionId: string) => {
@@ -33,7 +33,7 @@ export default function Hero() {
 
         <div className="flex justify-center space-x-4 mb-12 animate-fade-in-up animation-delay-600">
           <a
-            href="https://github.com"
+            href="https://github.com/Wardo6975"
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all text-gray-700"
@@ -41,7 +41,7 @@ export default function Hero() {
             <Github size={24} />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/eduardo-ibarra-76b55329b"
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all text-gray-700"
@@ -49,7 +49,7 @@ export default function Hero() {
             <Linkedin size={24} />
           </a>
           <a
-            href="mailto:contact@example.com"
+            href="mailto:eduardoibarra6975@gmail.com"
             className="p-3 bg-white rounded-full shadow-md hover:shadow-lg hover:scale-110 transition-all text-gray-700"
           >
             <Mail size={24} />
