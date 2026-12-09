@@ -20,7 +20,16 @@ export default function Projects() {
       image: karakeImage,
       github: 'https://github.com/Wardo6975/csci466-group-project',
       live: '#',
-    }
+    },
+    {
+      title: 'Sign Language Detector',
+      description:
+        'A real-time webcam app that recognizes sign language letters from hand signals. Uses MediaPipe to track 21 hand landmarks and a scikit-learn model I trained on my own recorded hand signs.',
+      tags: ['Python', 'OpenCV', 'MediaPipe', 'scikit-learn'],
+      image: 'https://images.pexels.com/photos/7516363/pexels-photo-7516363.jpeg?auto=compress&cs=tinysrgb&w=800',
+      github: 'https://github.com/Wardo6975/sign-language-detecter',
+      live: '#',
+    },
   ];
 
   return (
@@ -66,13 +75,15 @@ export default function Projects() {
                     <Github size={20} />
                     <span>Code</span>
                   </a>
-                  <a
-                    href={project.live}
-                    className="flex items-center space-x-2 text-gray-600 hover:text-blue-600 transition-colors"
-                  >
-                    <ExternalLink size={20} />
-                    <span>Live</span>
-                  </a>
+                  {project.live !== '#' && (
+                    <a
+                      href={project.live}
+                      className="flex items-center space-x-2 text-gray-600 hover:text-blue-600 transition-colors"
+                    >
+                      <ExternalLink size={20} />
+                      <span>Live</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
