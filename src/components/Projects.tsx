@@ -1,34 +1,8 @@
 import { ExternalLink, Github } from 'lucide-react';
+import karakeImage from '../assets/karaoke-dashboard.png';
 
 export default function Projects() {
   const projects = [
-    {
-      title: 'E-Commerce Platform',
-      description:
-        'A full-stack e-commerce solution with real-time inventory management, payment processing, and admin dashboard.',
-      tags: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
-      image: 'https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800',
-      github: '#',
-      live: '#',
-    },
-    {
-      title: 'Task Management App',
-      description:
-        'Collaborative project management tool with real-time updates, team chat, and analytics dashboard.',
-      tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
-      image: 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800',
-      github: '#',
-      live: '#',
-    },
-    {
-      title: 'Weather Dashboard',
-      description:
-        'Beautiful weather application with forecasts, interactive maps, and location-based recommendations.',
-      tags: ['React', 'APIs', 'Chart.js', 'CSS'],
-      image: 'https://images.pexels.com/photos/1118873/pexels-photo-1118873.jpeg?auto=compress&cs=tinysrgb&w=800',
-      github: '#',
-      live: '#',
-    },
     {
       title: 'Workout Generator',
       description:
@@ -38,6 +12,15 @@ export default function Projects() {
       github: 'https://github.com/Wardo05/gym-project',
       live: '#',
     },
+    {
+      title: 'Dj Karaoke Dashboard',
+      description:
+        'A dashboard for a DJ Karaoke business that allows users to manage events, bookings, and playlists. Built with React and Tailwind CSS.',
+      tags: ['Php', 'Css', 'MariaDB'],
+      image: karakeImage,
+      github: 'https://github.com/Wardo6975/csci466-group-project',
+      live: '#',
+    }
   ];
 
   return (
