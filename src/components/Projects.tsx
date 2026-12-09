@@ -1,5 +1,5 @@
 import { ExternalLink, Github } from 'lucide-react';
-import karakeImage from '../assets/karaoke-dashboard.png';
+import karakeImage from '../assets/dj-interface2.png';
 
 export default function Projects() {
   const projects = [
